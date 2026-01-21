@@ -1,0 +1,46 @@
+{
+  "stories": [
+    {
+      "title": "New story",
+      "created": 1769009955790,
+      "submissionHistory": {},
+      "versions": [
+        "e840b322-7de2-47e3-9e90-98b16e9bea59"
+      ],
+      "versioningMode": "file",
+      "id": "d279c19d-ffed-41ce-bcbb-7ba80d0b0d92"
+    }
+  ],
+  "versions": [
+    {
+      "storyId": "d279c19d-ffed-41ce-bcbb-7ba80d0b0d92",
+      "name": "draft",
+      "wordCount": 130,
+      "created": 1769009956054,
+      "statistics": {},
+      "id": "e840b322-7de2-47e3-9e90-98b16e9bea59",
+      "modified": 1769010290243
+    }
+  ],
+  "backups": [
+    {
+      "timestamp": 1769009916590,
+      "localPath": "...\\Documents\\Babel\\babel-2026-01-21.backup.zip",
+      "cloudProviders": [],
+      "id": "d27a3ddf-b0c7-4770-899e-272635ecf36e"
+    }
+  ],
+  "activity": [
+    {
+      "date": "2026-01-21",
+      "entries": [
+        {
+          "storyId": "d279c19d-ffed-41ce-bcbb-7ba80d0b0d92",
+          "wordCount": 130,
+          "initialWordCount": 0
+        }
+      ],
+      "id": "3b93a302-c5eb-42d0-b05d-909504182bb6"
+    }
+  ]
+}
