@@ -16,9 +16,10 @@ import datetime
 import json
 import os
 from typing import Optional, List, Tuple, Any
+from config import config
 
-# Database file: allow overriding via environment variable for safer deployments/tests
-DB_FILE = os.getenv('ICU_DB_FILE', 'icu_patients.db')
+# Database file: loaded from centralized config
+DB_FILE = config.DB_FILE
 
 
 def connect_db() -> sqlite3.Connection:
@@ -27,9 +28,10 @@ def connect_db() -> sqlite3.Connection:
     - Enforces foreign key constraints.
     - Returns a connection; callers should prefer context managers.
     """
-    conn = sqlite3.connect(DB_FILE)
+    conn = sqlite3.connect(DB_FILE, timeout=config.DB_TIMEOUT)
     # Enforce foreign key constraints for referential integrity
-    conn.execute('PRAGMA foreign_keys = ON;')
+    if config.DB_FOREIGN_KEYS:
+        conn.execute('PRAGMA foreign_keys = ON;')
     return conn
 
 

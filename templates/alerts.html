@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Alertas Críticos - ICU Patient Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <ul class="breadcrumb">
+        <li><a href="/">Dashboard</a></li>
+        <li>Alertas</li>
+    </ul>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 style="color: #e74c3c;">Alertas Críticos</h2>
+        </div>
+        
+        {% if alerts %}
+        <div class="card-body">
+            <div class="alert warning" style="margin-bottom: 1.5rem;">
+                <strong>Atenção!</strong> {{ alerts|length }} alerta(s) crítico(s) detectado(s). Pacientes com sinais vitais anormais foram identificados.
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Saturação de O₂ (%)</th>
+                            <th>Frequência Cardíaca (bpm)</th>
+                            <th>Data/Hora</th>
+                            <th>Severidade</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for alert in alerts %}
+                        <tr class="critical">
+                            <td>
+                                <strong>{{ alert.patient_name }}</strong>
+                            </td>
+                            <td>
+                                <span class="status-badge status-critical">
+                                    {% if alert.oxygen_saturation < 90 %}🔴{% endif %}
+                                    {{ alert.oxygen_saturation }}%
+                                </span>
+                            </td>
+                            <td>
+                                <span class="status-badge status-critical">
+                                    {% if alert.heart_rate > 120 %}🔴{% endif %}
+                                    {{ alert.heart_rate }} bpm
+                                </span>
+                            </td>
+                            <td>{{ alert.timestamp }}</td>
+                            <td>
+                                <span class="status-badge" style="background-color: #e74c3c; color: white;">
+                                    {% if alert.severity == 'high' %}🔴 ALTA{% else %}🟠 MÉDIA{% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/patients" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Ir para Paciente</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="card-body">
+            <div class="alert success">
+                <strong>✓ Tudo bem!</strong> Nenhum alerta crítico detectado. Todos os pacientes estão com sinais vitais normais.
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card-footer">
+            <a href="/" class="btn btn-secondary">Voltar ao Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Alert Criteria -->
+    <div class="card" style="background-color: #ffe6e6;">
+        <div class="card-body">
+            <h3 style="color: #721c24;">Critérios de Alerta</h3>
+            <ul style="color: #721c24; margin-top: 1rem;">
+                <li><strong>Alerta Crítico:</strong> Saturação de O₂ &lt; 90% ou Frequência Cardíaca &gt; 120 bpm</li>
+                <li><strong>Severidade Alta:</strong> Saturação de O₂ &lt; 80% ou Frequência Cardíaca &gt; 140 bpm</li>
+                <li><strong>Severidade Média:</strong> Outros critérios atendidos</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

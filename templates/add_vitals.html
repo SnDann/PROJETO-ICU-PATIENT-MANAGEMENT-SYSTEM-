@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Sinais Vitais - ICU Patient Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <ul class="breadcrumb">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/patients">Pacientes</a></li>
+        <li>Sinais Vitais</li>
+    </ul>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>➕ Registrar Sinais Vitais</h2>
+            <p class="text-muted">Paciente: <strong>{{ patient_name }}</strong></p>
+        </div>
+        
+        <form method="POST" class="card-body">
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label for="heart_rate">Frequência Cardíaca (bpm) *</label>
+                    <input type="number" id="heart_rate" name="heart_rate" required min="20" max="300" placeholder="Ex: 72">
+                </div>
+
+                <div class="form-group">
+                    <label for="blood_pressure">Pressão Arterial *</label>
+                    <input type="text" id="blood_pressure" name="blood_pressure" required placeholder="Ex: 120/80">
+                </div>
+
+                <div class="form-group">
+                    <label for="temperature">Temperatura (°C) *</label>
+                    <input type="number" id="temperature" name="temperature" required min="30" max="45" step="0.1" placeholder="Ex: 36.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="oxygen_saturation">Saturação de O₂ (%) *</label>
+                    <input type="number" id="oxygen_saturation" name="oxygen_saturation" required min="0" max="100" placeholder="Ex: 95">
+                </div>
+
+                <div class="form-group">
+                    <label for="respiratory_rate">Frequência Respiratória (resp/min) *</label>
+                    <input type="number" id="respiratory_rate" name="respiratory_rate" required min="1" max="100" placeholder="Ex: 16">
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success">✓ Registrar Sinais Vitais</button>
+                <a href="/patient/{{ patient_id }}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Reference Values -->
+    <div class="card" style="background-color: #e8f4f8;">
+        <div class="card-body">
+            <h3 style="color: #2c3e50;">📖 Valores de Referência Normais</h3>
+            <table style="margin-top: 1rem;">
+                <thead>
+                    <tr style="background-color: #2c3e50; color: white;">
+                        <th>Parâmetro</th>
+                        <th>Valor Normal</th>
+                        <th>Intervalo Crítico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Frequência Cardíaca</td>
+                        <td>60-100 bpm</td>
+                        <td>&lt;50 ou &gt;120 bpm</td>
+                    </tr>
+                    <tr>
+                        <td>Pressão Arterial</td>
+                        <td>120/80 mmHg</td>
+                        <td>&lt;90/60 ou &gt;140/90</td>
+                    </tr>
+                    <tr>
+                        <td>Temperatura</td>
+                        <td>36.5-37.5°C</td>
+                        <td>&lt;36°C ou &gt;38.5°C</td>
+                    </tr>
+                    <tr>
+                        <td>Saturação de O₂</td>
+                        <td>&gt;95%</td>
+                        <td>&lt;90%</td>
+                    </tr>
+                    <tr>
+                        <td>Frequência Respiratória</td>
+                        <td>12-20 resp/min</td>
+                        <td>&lt;10 ou &gt;30 resp/min</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

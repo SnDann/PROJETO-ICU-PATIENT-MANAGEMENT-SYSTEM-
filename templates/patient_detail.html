@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Detalhes do Paciente - ICU Patient Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <ul class="breadcrumb">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/patients">Pacientes</a></li>
+        <li>{{ patient.name }}</li>
+    </ul>
+
+    <!-- Patient Info -->
+    <div class="card">
+        <div class="card-header">
+            <h2>{{ patient.name }}</h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-3">
+                <div>
+                    <p class="text-muted">ID do Paciente</p>
+                    <h3>#{{ patient.id }}</h3>
+                </div>
+                <div>
+                    <p class="text-muted">Idade</p>
+                    <h3>{{ patient.age }} anos</h3>
+                </div>
+                <div>
+                    <p class="text-muted">Quarto</p>
+                    <h3>{{ patient.room }}</h3>
+                </div>
+                <div>
+                    <p class="text-muted">Data de Internação</p>
+                    <h3>{{ patient.admission_date[:10] }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="/add-vitals/{{ patient.id }}" class="btn btn-primary">➕ Registrar Sinais Vitais</a>
+            <a href="/add-medication/{{ patient.id }}" class="btn btn-secondary">Adicionar Medicação</a>
+        </div>
+    </div>
+
+    <!-- Vitals -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Sinais Vitais Registrados</h2>
+        </div>
+        
+        {% if vitals %}
+        <div class="card-body">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>FC (bpm)</th>
+                            <th>PA</th>
+                            <th>Temperatura</th>
+                            <th>O₂ Sat. (%)</th>
+                            <th>FR (resp/min)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for vital in vitals %}
+                        <tr {% if vital.status == 'critical' %}class="critical"{% endif %}>
+                            <td>{{ vital.timestamp }}</td>
+                            <td>{{ vital.heart_rate }}</td>
+                            <td>{{ vital.blood_pressure }}</td>
+                            <td>{{ vital.temperature }}°C</td>
+                            <td>{{ vital.oxygen_saturation }}%</td>
+                            <td>{{ vital.respiratory_rate }}</td>
+                            <td>
+                                <span class="status-badge status-{{ vital.status }}">
+                                    {% if vital.status == 'critical' %}Crítico{% else %}Normal{% endif %}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="card-body">
+            <p class="text-muted text-center">Nenhum sinal vital registrado ainda.</p>
+        </div>
+        {% endif %}
+
+        <div class="card-footer">
+            <a href="/add-vitals/{{ patient.id }}" class="btn btn-primary">➕ Novo Registro</a>
+        </div>
+    </div>
+
+    <!-- Medications -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Medicações Administradas</h2>
+        </div>
+        
+        {% if medications %}
+        <div class="card-body">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicação</th>
+                            <th>Dosagem</th>
+                            <th>Data/Hora</th>
+                            <th>Administrado por</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for med in medications %}
+                        <tr>
+                            <td>{{ med.medication }}</td>
+                            <td>{{ med.dosage }}</td>
+                            <td>{{ med.timestamp }}</td>
+                            <td>{{ med.administered_by }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="card-body">
+            <p class="text-muted text-center">Nenhuma medicação registrada ainda.</p>
+        </div>
+        {% endif %}
+
+        <div class="card-footer">
+            <a href="/add-medication/{{ patient.id }}" class="btn btn-primary">➕ Adicionar Medicação</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

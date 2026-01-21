@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Adicionar Paciente - ICU Patient Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <ul class="breadcrumb">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/patients">Pacientes</a></li>
+        <li>Novo Paciente</li>
+    </ul>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>➕ Adicionar Novo Paciente</h2>
+        </div>
+        
+        <form method="POST" class="card-body">
+            <div class="form-group">
+                <label for="name">Nome do Paciente *</label>
+                <input type="text" id="name" name="name" required placeholder="Ex: João Silva">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label for="age">Idade *</label>
+                    <input type="number" id="age" name="age" required min="0" max="150" placeholder="Ex: 65">
+                </div>
+
+                <div class="form-group">
+                    <label for="room">Quarto *</label>
+                    <input type="text" id="room" name="room" required placeholder="Ex: 101">
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success">✓ Adicionar Paciente</button>
+                <a href="/patients" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Help -->
+    <div class="card" style="background-color: #d1ecf1;">
+        <div class="card-body">
+            <h3 style="color: #0c5460;">ℹ️ Informações</h3>
+            <ul style="color: #0c5460;">
+                <li>Todos os campos marcados com * são obrigatórios</li>
+                <li>A data de internação será registrada automaticamente como hoje</li>
+                <li>Após adicionar o paciente, você poderá registrar sinais vitais e medicações</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

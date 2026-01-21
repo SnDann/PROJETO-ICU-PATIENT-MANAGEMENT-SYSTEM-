@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Erro 500 - Erro do servidor{% endblock %}
+
+{% block content %}
+<div class="container text-center">
+    <div class="card" style="margin-top: 3rem;">
+        <div class="card-body">
+            <h1 style="font-size: 4rem; color: #e74c3c;">500</h1>
+            <h2>Erro do Servidor</h2>
+            <p class="text-muted" style="margin-top: 1rem;">Ocorreu um erro ao processar sua requisição. Por favor, tente novamente.</p>
+            <a href="/" class="btn btn-primary" style="margin-top: 1.5rem;">🏠 Voltar ao Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

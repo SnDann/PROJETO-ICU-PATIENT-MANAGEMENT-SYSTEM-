@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Logs de Atividade - ICU Patient Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <ul class="breadcrumb">
+        <li><a href="/">Dashboard</a></li>
+        <li>Logs</li>
+    </ul>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Logs de Atividade</h2>
+            <p class="text-muted">Histórico completo de todas as operações do sistema</p>
+        </div>
+        
+        {% if logs %}
+        <div class="card-body">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de Ação</th>
+                            <th>Detalhes</th>
+                            <th>Data e Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td>
+                                <strong>
+                                    {% if 'PATIENT' in log.action %}PACIENTE{% elif 'VITALS' in log.action %}VITALS{% elif 'MEDICATION' in log.action %}MEDICATION{% elif 'ALERT' in log.action %}ALERT{% else %}INFO{% endif %}
+                                    {{ log.action }}
+                                </strong>
+                            </td>
+                            <td>{{ log.details }}</td>
+                            <td>{{ log.timestamp }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="card-body">
+            <p class="text-muted text-center">Nenhum log registrado ainda.</p>
+        </div>
+        {% endif %}
+
+        <div class="card-footer">
+            <a href="/" class="btn btn-secondary">Voltar ao Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total de Logs</div>
+            <div class="stat-number">{{ logs|length }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Tipos de Ação</div>
+            <div class="stat-number">{{ logs|map(attribute='action')|unique|list|length }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

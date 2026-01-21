@@ -1,0 +1,20 @@
+# Core Dependencies
+Python>=3.7
+
+# Web Framework
+Flask==2.3.2
+Werkzeug==2.3.6
+
+# CLI Enhancement
+rich==13.5.2
+tabulate==0.9.0
+
+# Database (included with Python, but documented here)
+# sqlite3 is built-in
+
+# Optional: for production deployment
+gunicorn==21.2.0
+
+# Development/Testing
+pytest==7.4.0
+pytest-cov==4.1.0

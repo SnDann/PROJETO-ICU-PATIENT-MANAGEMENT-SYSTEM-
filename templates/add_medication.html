@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Adicionar Medicação - ICU Patient Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <ul class="breadcrumb">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/patients">Pacientes</a></li>
+        <li>Medicação</li>
+    </ul>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Adicionar Medicação</h2>
+            <p class="text-muted">Paciente: <strong>{{ patient_name }}</strong></p>
+        </div>
+        
+        <form method="POST" class="card-body">
+            <div class="form-group">
+                <label for="medication_name">Nome da Medicação *</label>
+                <input type="text" id="medication_name" name="medication_name" required placeholder="Ex: Amoxicilina">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label for="dosage">Dosagem *</label>
+                    <input type="text" id="dosage" name="dosage" required placeholder="Ex: 500mg">
+                </div>
+
+                <div class="form-group">
+                    <label for="administered_by">Administrado por *</label>
+                    <input type="text" id="administered_by" name="administered_by" required placeholder="Ex: Dr. Silva">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notas (opcional)</label>
+                <textarea id="notes" name="notes" placeholder="Observações adicionais sobre a administração..."></textarea>
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success">✓ Registrar Medicação</button>
+                <a href="/patient/{{ patient_id }}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Common Medications -->
+    <div class="card" style="background-color: #f0f8ff;">
+        <div class="card-body">
+            <h3 style="color: #2c3e50;">Medicações Comuns em UTI</h3>
+            <ul style="columns: 2; gap: 2rem; margin-top: 1rem;">
+                <li>Amoxicilina</li>
+                <li>Dipirona</li>
+                <li>Ibuprofeno</li>
+                <li>Ranitidina</li>
+                <li>Omeprazol</li>
+                <li>Metformina</li>
+                <li>Lisinopril</li>
+                <li>Atorvastatina</li>
+                <li>Furosemida</li>
+                <li>Clopidogrel</li>
+                <li>Insulina</li>
+                <li>Heparina</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

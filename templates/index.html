@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ICU Patient Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Dashboard</h1>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Pacientes Ativos</div>
+            <div class="stat-number">{{ stats.total_patients }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Alertas Críticos</div>
+            <div class="stat-number" style="color: {% if stats.total_alerts > 0 %}#e74c3c{% else %}#27ae60{% endif %};">
+                {{ stats.total_alerts }}
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total de Logs</div>
+            <div class="stat-number">{{ stats.total_logs }}</div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Ações Rápidas</h2>
+        </div>
+        <div class="card-body btn-group">
+            <a href="/add-patient" class="btn btn-primary">➕ Adicionar Paciente</a>
+            <a href="/patients" class="btn btn-secondary">Ver Pacientes</a>
+            <a href="/alerts" class="btn btn-danger">Alertas Críticos</a>
+            <a href="/logs" class="btn btn-secondary">Atividades</a>
+        </div>
+    </div>
+
+    <!-- Critical Alerts -->
+    {% if alerts %}
+    <div class="card">
+        <div class="card-header">
+            <h2 style="color: #e74c3c;">Alertas Críticos Detectados</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>O₂ Saturação</th>
+                            <th>Frequência Cardíaca</th>
+                            <th>Data/Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for alert in alerts %}
+                        <tr class="critical">
+                            <td><strong>{{ alert[0] }}</strong></td>
+                            <td>
+                                <span class="status-badge status-critical">{{ alert[1] }}%</span>
+                            </td>
+                            <td>
+                                <span class="status-badge status-critical">{{ alert[2] }} bpm</span>
+                            </td>
+                            <td>{{ alert[3][:16] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer">
+                <a href="/alerts" class="btn btn-danger">Ver Todos os Alertas</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="card" style="background-color: #d4edda;">
+        <div class="text-center p-3">
+            <h2 style="color: #155724;">✓ Nenhum Alerta Crítico</h2>
+            <p style="color: #155724;">Todos os pacientes estão com sinais vitais normais.</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recent Activity -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Atividades Recentes</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ação</th>
+                            <th>Detalhes</th>
+                            <th>Data/Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if recent_logs %}
+                            {% for log in recent_logs %}
+                            <tr>
+                                <td><strong>{{ log[0] }}</strong></td>
+                                <td>{{ log[1][:60] }}{% if log[1]|length > 60 %}...{% endif %}</td>
+                                <td>{{ format_timestamp(log[2]) }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">Nenhuma atividade registrada</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer">
+                <a href="/logs" class="btn btn-secondary">Ver Todos os Logs</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

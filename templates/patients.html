@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Pacientes - ICU Patient Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <ul class="breadcrumb">
+        <li><a href="/">Dashboard</a></li>
+        <li>Pacientes</li>
+    </ul>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Lista de Pacientes</h2>
+        </div>
+        
+        {% if patients %}
+        <div class="card-body">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Idade</th>
+                            <th>Quarto</th>
+                            <th>Data de Internação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient in patients %}
+                        <tr>
+                            <td><strong>#{{ patient.id }}</strong></td>
+                            <td>{{ patient.name }}</td>
+                            <td>{{ patient.age }}</td>
+                            <td>{{ patient.room }}</td>
+                            <td>{{ patient.admission_date }}</td>
+                            <td>
+                                <a href="/patient/{{ patient.id }}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Ver Detalhes</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="card-body">
+            <div class="text-center p-3">
+                <p class="text-muted">Nenhum paciente registrado ainda.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card-footer">
+            <a href="/add-patient" class="btn btn-success">➕ Adicionar Novo Paciente</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
